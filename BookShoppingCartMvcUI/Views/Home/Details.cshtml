@@ -1,0 +1,121 @@
+﻿@model BookShoppingCartMvcUI.Models.Book
+
+@{
+    ViewData["Title"] = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1 class="text-center text-primary">Chi Tiết Sách</h1>
+
+<div class="card shadow-lg mt-4" style="border-radius: 10px; background-color: #f0f8ff; border: 1px solid #007bff; padding: 20px;">
+    <h4 class="text-center text-info">Thông Tin Sách</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3 text-dark">@Html.DisplayNameFor(model => model.BookName)</dt>
+        <dd class="col-sm-9"><span class="text-primary">@Html.DisplayFor(model => model.BookName)</span></dd>
+        <dt class="col-sm-3 text-dark">@Html.DisplayNameFor(model => model.AuthorName)</dt>
+        <dd class="col-sm-9"><span class="text-secondary">@Html.DisplayFor(model => model.AuthorName)</span></dd>
+        <dt class="col-sm-3 text-dark">@Html.DisplayNameFor(model => model.Price)</dt>
+        <dd class="col-sm-9"><span class="text-success">@Html.DisplayFor(model => model.Price)</span></dd>
+        <dt class="col-sm-3 text-dark">@Html.DisplayNameFor(model => model.Image)</dt>
+        <dd class="col-sm-9"><img class="rounded shadow-sm" src="/images/@Model.Image" style="max-height: 300px;" alt="Book Image" /></dd>
+        <dt class="col-sm-3 text-dark">@Html.DisplayNameFor(model => model.Genre)</dt>
+        <dd class="col-sm-9"><span class="text-warning">@Html.DisplayFor(model => model.Genre.GenreName)</span></dd>
+        <dt class="col-sm-3 text-dark">Số lượng đã bán</dt>
+        <dd class="col-sm-9"><span class="text-info">@ViewBag.SoldQuantity</span></dd>
+    </dl>
+</div>
+
+<div class="card shadow-lg mt-4" style="border-radius: 10px; background-color: #f0f8ff; border: 1px solid #007bff; padding: 20px;">
+    <h4 class="text-center text-info">Đánh Giá và Bình Luận</h4>
+    <hr />
+    <form asp-action="AddComment" method="post">
+        <div class="form-group">
+            <label for="rating">Đánh Giá:</label>
+            <div id="rating" class="star-rating">
+                <span class="star" data-value="1">&#9733;</span>
+                <span class="star" data-value="2">&#9733;</span>
+                <span class="star" data-value="3">&#9733;</span>
+                <span class="star" data-value="4">&#9733;</span>
+                <span class="star" data-value="5">&#9733;</span>
+            </div>
+            <input type="hidden" id="RatingInput" name="Rating" value="0" />
+        </div>
+        <div class="form-group">
+            <label for="content">Bình Luận:</label>
+            <textarea id="content" name="Content" class="form-control" rows="3"></textarea>
+        </div>
+        <input type="hidden" name="BookId" value="@Model.Id" />
+        <button type="submit" class="btn btn-primary mt-2">Gửi</button>
+    </form>
+    <hr />
+    <h5>Đánh Giá Trung Bình: @Model.AverageRating</h5>
+    <ul class="list-group">
+        @foreach (var comment in Model.Comments)
+        {
+                    <li class="list-group-item">
+                        <strong>@comment.UserName</strong> - @comment.Rating Sao
+                        <p>@comment.Content</p>
+                        <small class="text-muted">@comment.CreatedAt.ToString("dd/MM/yyyy HH:mm")</small>
+                @if (User.IsInRole("Admin"))
+                {
+                                    <form asp-action="DeleteComment" method="post" class="d-inline">
+                                        <input type="hidden" name="commentId" value="@comment.Id" />
+                                        <input type="hidden" name="bookId" value="@Model.Id" />
+                                        <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
+                                    </form>
+                }
+                    </li>
+        }
+    </ul>
+</div>
+
+<div class="text-center mt-4">
+    <a asp-action="Index" class="btn btn-outline-primary" style="padding: 10px 20px; border-radius: 5px;">Quay lại trang chủ</a>
+</div>
+
+<style>
+    .star-rating .star {
+        font-size: 30px;
+        color: #ccc;
+        cursor: pointer;
+        transition: color 0.2s ease-in-out;
+    }
+
+    .star-rating .star:hover,
+    .star-rating .star.active {
+        color: gold;
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const stars = document.querySelectorAll('.star-rating .star');
+        const ratingInput = document.getElementById('RatingInput');
+
+        stars.forEach(star => {
+            star.addEventListener('mouseover', function () {
+                stars.forEach(s => s.classList.remove('active'));
+                for (let i = 0; i < this.dataset.value; i++) {
+                    stars[i].classList.add('active');
+                }
+            });
+
+            star.addEventListener('mouseout', function () {
+                stars.forEach(s => s.classList.remove('active'));
+                const currentRating = ratingInput.value;
+                for (let i = 0; i < currentRating; i++) {
+                    stars[i].classList.add('active');
+                }
+            });
+
+            star.addEventListener('click', function () {
+                ratingInput.value = this.dataset.value;
+                stars.forEach(s => s.classList.remove('active'));
+                for (let i = 0; i < this.dataset.value; i++) {
+                    stars[i].classList.add('active');
+                }
+            });
+        });
+    });
+</script>

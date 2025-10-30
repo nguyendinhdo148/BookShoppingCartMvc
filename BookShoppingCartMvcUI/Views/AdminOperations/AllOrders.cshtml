@@ -1,0 +1,91 @@
+﻿@model IEnumerable<Order>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Danh Sách Đơn Hàng";
+}
+
+<div class="container-fluid px-4 mt-4">
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0"><i class="fas fa-clipboard-list me-2"></i>DANH SÁCH ĐƠN HÀNG</h4>
+        </div>
+        <div class="card-body">
+            @if (Model != null && Model.Any())
+            {
+                    <div class="table-responsive">
+                        <table class="table table-hover table-bordered">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="text-nowrap">Ngày Đặt Hàng</th>
+                                    <th class="text-nowrap">Họ và Tên</th>
+                                    <th class="text-nowrap">Email</th>
+                                    <th class="text-nowrap">Số Điện Thoại</th>
+                                    <th class="text-nowrap">Địa Chỉ</th>
+                                    <th class="text-nowrap">Trạng Thái Thanh Toán</th>
+                                    <th class="text-nowrap">Trạng Thái Đơn Hàng</th>
+                                    <th class="text-nowrap text-center">Hành Động</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            @foreach (var order in Model)
+                            {
+                                        <tr>
+                                            <td class="text-nowrap">@order.CreateDate.ToString("dd-MM-yyyy")</td>
+                                            <td>@order.Name</td>
+                                            <td>@order.Email</td>
+                                            <td class="text-nowrap">@order.MobileNumber</td>
+                                            <td>@order.Address</td>
+                                            <td>
+                                                <span class="badge @(order.IsPaid ? "bg-success" : "bg-warning text-dark")">
+                                            @order.PaymentMethod | @(order.IsPaid ? "Đã Thanh Toán" : "Chưa Thanh Toán")
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-info text-dark">@order.OrderStatus.StatusName</span>
+                                            </td>
+                                            <td class="text-nowrap text-center">
+                                                <div class="d-flex flex-wrap gap-2 justify-content-center">
+                                                    <button type="button" data-bs-toggle="modal" data-bs-target="#modal-@order.Id" 
+                                                        class="btn btn-sm btn-primary">
+                                                        <i class="fas fa-eye me-1"></i>Chi Tiết
+                                                    </button>
+                                                    <a asp-action="UpdateOrderStatus" asp-route-orderId="@order.Id" 
+                                                        class="btn btn-sm btn-outline-info">
+                                                        <i class="fas fa-exchange-alt me-1"></i>Trạng Thái
+                                                    </a>
+                                                    <a asp-action="TogglePaymentStatus" asp-route-orderId="@order.Id" 
+                                                        class="btn btn-sm btn-outline-secondary">
+                                                        <i class="fas fa-money-bill-wave me-1"></i>Thanh Toán
+                                                    </a>
+                                                </div>
+                                        @await Html.PartialAsync("/Views/AdminOperations/_OrderDetailModal.cshtml",
+                                                     new OrderDetailModalDTO { DivId = order.Id.ToString(), OrderDetail = order.OrderDetail })
+                                            </td>
+                                        </tr>
+                            }
+                            </tbody>
+                        </table>
+                    </div>
+            }
+            else
+            {
+                    <div class="alert alert-info text-center">
+                        <i class="fas fa-info-circle me-2"></i>Không có đơn hàng nào được tìm thấy
+                    </div>
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+    .table {
+        font-size: 0.9rem;
+    }
+    .table th {
+        font-weight: 600;
+    }
+    .badge {
+        font-weight: 500;
+        padding: 0.35em 0.65em;
+    }
+</style>

@@ -1,0 +1,110 @@
+﻿/* Please see documentation at https://docs.microsoft.com/aspnet/core/client-side/bundling-and-minification
+for details on configuring this project to bundle and minify static web assets. */
+
+/* Font Settings */
+
+body {
+    font-family: 'Roboto', 'Arial', sans-serif; /* Font dự phòng nếu Roboto lỗi */
+    font-size: 16px;
+    line-height: 1.6;
+    color: #333;
+}
+
+
+/* Navbar brand customization */
+a.navbar-brand {
+    white-space: normal;
+    text-align: center;
+    word-break: break-word; /* Điều chỉnh từ ngắt */
+    font-weight: bold;
+    font-size: 1.25rem; /* Tăng kích thước font */
+    color: #0056b3; /* Màu sắc nhẹ hơn */
+}
+
+a {
+    color: #1e7bc4; /* Màu sáng hơn */
+    text-decoration: none; /* Loại bỏ gạch chân */
+}
+
+    a:hover {
+        color: #0a66ca; /* Thêm hiệu ứng hover */
+        text-decoration: underline; /* Gạch chân khi hover */
+    }
+
+/* Buttons customization */
+.btn-primary {
+    color: #fff;
+    background-color: #1b6ec2;
+    border-color: #1861ac;
+    font-size: 1rem;
+    border-radius: 8px; /* Bo góc nút */
+    transition: all 0.2s ease-in-out;
+}
+
+    .btn-primary:hover {
+        background-color: #155a99;
+        border-color: #124d82;
+    }
+
+/* Active navigation pills */
+.nav-pills .nav-link.active, .nav-pills .show > .nav-link {
+    color: #fff;
+    background-color: #1b6ec2;
+    border-color: #1861ac;
+    font-weight: bold; /* Nhấn mạnh tab active */
+    border-radius: 5px;
+}
+
+/* Borders */
+.border-top {
+    border-top: 1px solid #e5e5e5;
+}
+
+.border-bottom {
+    border-bottom: 1px solid #e5e5e5;
+}
+
+/* Box-shadow improvement */
+.box-shadow {
+    box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .1); /* Tăng độ rõ bóng */
+}
+
+/* Accept policy button */
+button.accept-policy {
+    font-size: 1rem;
+    line-height: inherit;
+    padding: 8px 16px; /* Thêm không gian padding */
+    border-radius: 5px;
+    background-color: #f4f4f4;
+    border: 1px solid #ccc;
+    transition: all 0.2s ease-in-out;
+}
+
+    button.accept-policy:hover {
+        background-color: #e2e2e2;
+        border-color: #999;
+    }
+
+/* Footer customization */
+.footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    white-space: nowrap;
+    line-height: 60px;
+    background-color: #f8f9fa;
+    text-align: center;
+    color: #6c757d;
+    font-size: 0.9rem;
+    border-top: 1px solid #ddd;
+}
+
+    .footer a {
+        color: #007bff;
+        text-decoration: none;
+    }
+
+        .footer a:hover {
+            color: #0056b3;
+            text-decoration: underline;
+        }

@@ -1,0 +1,38 @@
+﻿@model SoldBooksVm
+@{
+    ViewData["Title"] = "Mặt Hàng Bán Chạy Nhất";
+    Layout = "_AdminLayout";
+}
+
+<h2 class="text-center text-primary">Mặt Hàng Bán Chạy Nhất</h2>
+
+<div class="d-flex justify-content-end mb-3">
+    <a asp-action="SoldBooks" asp-route-sortOrder="asc" class="btn btn-outline-primary me-2">Sắp xếp: Tăng dần</a>
+    <a asp-action="SoldBooks" asp-route-sortOrder="desc" class="btn btn-outline-primary">Sắp xếp: Giảm dần</a>
+</div>
+
+<table class="table table-bordered table-hover">
+    <thead class="table-light">
+        <tr>
+            <th>Tên Sách</th>
+            <th>Tác Giả</th>
+            <th>Thể Loại</th>
+            <th>Giá</th>
+            <th>Số Lượng Đã Bán</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var book in Model.SoldBooks)
+        {
+                <tr>
+                    <td>@book.BookName</td>
+                    <td>@book.AuthorName</td>
+                    <td>@book.GenreName</td>
+                    <td>@book.Price.ToString("N0") VNĐ</td>
+                    <td>@book.SoldQuantity</td>
+                </tr>
+        }
+    </tbody>
+</table>
+
+
